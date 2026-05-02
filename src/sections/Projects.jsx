@@ -1,15 +1,7 @@
-import { useEffect, useState } from "react";
-import { fetchGithubData } from "../utils/github";
+import {projects} from "../data/projects";
 import ProjectCard from "../components/ProjectCard";
 
 export default function Projects() {
-  const [projects, setProjects] = useState([]);
-  const username = "Hardik-Kumar20"; // your real username
-
-  useEffect(() => {
-    fetchGithubData(username).then(setProjects);
-  }, []);
-
   return (
     <section
       id="projects"

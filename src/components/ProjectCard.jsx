@@ -1,47 +1,60 @@
+import { motion } from "framer-motion";
+
 export default function ProjectCard({ project }) {
   return (
-    <div className="group relative rounded-2xl p-[1px] overflow-hidden">
-
-      {/* 🔥 Animated Border Layer */}
-      <div className="absolute inset-0 rounded-2xl">
-        <div className="w-full h-full animate-borderSlow group-hover:animate-borderFast opacity-20 group-hover:opacity-100 transition duration-300 bg-[conic-gradient(from_0deg,transparent,rgba(255,120,0,0.7),transparent)]" />
+    <motion.div
+      whileHover={{
+        y: -8,
+        scale: 1.02,
+      }}
+      transition={{ duration: 0.3 }}
+      className="group relative rounded-3xl p-[1px] overflow-hidden"
+    >
+      {/* Lava Glow Border */}
+      <div className="absolute inset-0 rounded-3xl opacity-30 group-hover:opacity-100 transition duration-500">
+        <div className="w-full h-full rounded-3xl bg-[conic-gradient(from_180deg,transparent,rgba(255,120,0,0.9),rgba(255,60,0,0.8),transparent)] animate-borderSlow group-hover:animate-borderFast" />
       </div>
 
-      {/* 🔥 Card */}
-      <div className="relative bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl overflow-hidden hover:scale-[1.03] hover:shadow-[0_0_25px_rgba(255,100,0,0.4)] transition duration-300">
+      {/* Card Body */}
+      <div className="relative rounded-3xl bg-black/40 backdrop-blur-xl border border-white/10 overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.35)] group-hover:shadow-[0_0_35px_rgba(255,100,0,0.35)] transition duration-500">
 
-        {/* Optional placeholder image */}
-        <div className="w-full h-48 flex items-center justify-center bg-black/40 text-gray-500 text-sm">
-          {project.language || "Project"}
+        {/* Top Visual Section */}
+        <div className="relative h-52 flex items-center justify-center bg-gradient-to-br from-black via-zinc-900 to-black overflow-hidden">
+          <div className="absolute w-40 h-40 bg-orange-500/10 blur-3xl rounded-full group-hover:scale-125 transition duration-700" />
+
+          <span className="relative text-lg font-medium text-orange-300 tracking-wide">
+            {project.language || "Featured Project"}
+          </span>
         </div>
 
-        <div className="p-5">
-          <h3 className="text-xl font-semibold">
+        {/* Content */}
+        <div className="p-6">
+          <h3 className="text-2xl font-semibold tracking-tight">
             {project.name}
           </h3>
 
-          <p className="text-gray-400 text-sm mt-2 min-h-[60px]">
+          <p className="text-gray-400 text-sm leading-relaxed mt-3 min-h-[72px]">
             {project.description || "No description available"}
           </p>
 
-          {/* Tech badges */}
-          <div className="flex flex-wrap gap-2 mt-4">
-            <span className="text-xs px-2 py-1 bg-white/10 rounded-full">
+          {/* Tags */}
+          <div className="flex flex-wrap gap-2 mt-5">
+            <span className="text-xs px-3 py-1 rounded-full bg-white/5 border border-white/10">
               {project.language || "Code"}
             </span>
 
-            <span className="text-xs px-2 py-1 bg-white/10 rounded-full">
+            <span className="text-xs px-3 py-1 rounded-full bg-white/5 border border-white/10">
               ⭐ {project.stargazers_count}
             </span>
           </div>
 
           {/* Links */}
-          <div className="flex gap-4 mt-5">
+          <div className="flex gap-4 mt-6">
             <a
               href={project.html_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm underline hover:text-gray-300"
+              className="px-4 py-2 rounded-full text-sm border border-orange-400/40 text-orange-300 hover:bg-orange-500 hover:text-white hover:shadow-[0_0_20px_rgba(255,100,0,0.6)] transition duration-300"
             >
               GitHub
             </a>
@@ -51,15 +64,14 @@ export default function ProjectCard({ project }) {
                 href={project.homepage}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm underline hover:text-gray-300"
+                className="px-4 py-2 rounded-full text-sm border border-white/10 hover:border-orange-300 hover:text-orange-300 transition duration-300"
               >
-                Live
+                Live Demo
               </a>
             )}
           </div>
         </div>
-
       </div>
-    </div>
+    </motion.div>
   );
 }
