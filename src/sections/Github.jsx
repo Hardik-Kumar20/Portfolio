@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { fetchGithubData } from "../utils/github";
 import GithubStats from "../components/GithubStats";
 import RepoCard from "../components/RepoCard";
+import Reveal from "../components/Reveal";
 
 export default function Github() {
   const [data, setData] = useState(null);
@@ -22,6 +23,7 @@ export default function Github() {
   const { user, repos } = data;
 
   return (
+    <Reveal>
     <section id="github" className="py-20 px-6">
 
       <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
@@ -39,5 +41,6 @@ export default function Github() {
       </div>
 
     </section>
+    </Reveal>
   );
 }

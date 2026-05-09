@@ -6,7 +6,8 @@ export const projects = [
     tech: ["React", "Node.js", "Express", "MongoDB"],
     image: "/images/store-space.png",
     github: "https://github.com/your-link",
-    live: "#"
+    live: "https://store-space.onrender.com",
+    image: "/projects/store-space1.png"
   },
   {
     id: 2,

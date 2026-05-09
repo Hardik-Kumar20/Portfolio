@@ -1,5 +1,5 @@
 import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
-
+import Reveal from "../components/Reveal";
 export default function Contact() {
   const socials = [
     {
@@ -21,6 +21,7 @@ export default function Contact() {
 
 
   return (
+    <Reveal>
     <section id="contact" className="py-24 px-6 text-center relative">
 
       {/* 🔥 Background glow */}
@@ -70,5 +71,6 @@ export default function Contact() {
       </div>
 
     </section>
+    </Reveal>
   );
 }

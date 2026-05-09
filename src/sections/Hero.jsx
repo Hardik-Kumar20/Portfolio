@@ -1,7 +1,10 @@
 import { motion } from "framer-motion";
+import Reveal from "../components/Reveal";
+import EmberParticles from "../components/EmberParticles";
 
 export default function Hero() {
   return (
+    <Reveal>
     <section className="relative h-screen flex items-center justify-center px-6 pt-20 overflow-hidden">
 
       {/* 🔥 Main Lava Core Glow */}
@@ -22,6 +25,7 @@ export default function Hero() {
       {/* 🔥 Texture Layer */}
       <div className="absolute inset-0 opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/asfalt-dark.png')]" />
       <div className="relative text-center max-w-3xl">
+      <EmberParticles/>
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -36,11 +40,11 @@ export default function Hero() {
 
         {/* Profile Image */}
         <motion.img
-          src="/profile.jpg"
+          src="/SkullProfile.png"
           alt="Hardik"
-          animate={{ y: [0, -8, 0] }}
+          animate={{ y: [2, -8, 8] }}
           transition={{
-            duration: 4,
+            duration: 3,
             repeat: Infinity,
             ease: "easeInOut",
           }}
@@ -70,30 +74,58 @@ export default function Hero() {
           I build scalable web apps & intelligent systems using React, Node.js and AI.
         </motion.p>
 
-        {/* 🔥 Buttons */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className="mt-8 flex justify-center gap-4"
+        {/* 🔥 Premium Fire Buttons */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.4 }}
+        className="mt-10 flex justify-center gap-5 flex-wrap"
+      >
+        {/* Primary Button */}
+        <motion.a
+          href="#projects"
+          whileHover={{
+            y: -4,
+            scale: 1.03,
+          }}
+          whileTap={{ scale: 0.98 }}
+          className="relative px-8 py-4 rounded-full font-semibold text-white
+          bg-gradient-to-r from-orange-500 via-red-500 to-orange-600
+          shadow-[0_0_20px_rgba(255,100,0,0.35)]
+          hover:shadow-[0_0_35px_rgba(255,100,0,0.7)]
+          transition duration-300 overflow-hidden"
         >
-          <a
-            href="#projects"
-            className="px-6 py-3 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-full font-medium hover:scale-105 hover:shadow-[0_0_20px_rgba(255,100,0,0.8)] transition"
-          >
+          <span className="relative z-10">
             View Projects
-          </a>
+          </span>
 
-          <a
-            href="https://github.com/"
-            target="_blank"
-            className="px-6 py-3 border border-orange-400 text-orange-300 rounded-full hover:bg-orange-500 hover:text-white hover:shadow-[0_0_15px_rgba(255,100,0,0.8)] transition"
-          >
-            GitHub
-          </a>
-        </motion.div>
+          {/* Lava Glow Layer */}
+          <div className="absolute inset-0 opacity-0 hover:opacity-100 transition duration-500 bg-white/10 blur-xl" />
+        </motion.a>
+
+        {/* Secondary Button */}
+        <motion.a
+          href="https://github.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          whileHover={{
+            y: -4,
+            scale: 1.03,
+          }}
+          whileTap={{ scale: 0.98 }}
+          className="px-8 py-4 rounded-full font-semibold
+          border border-orange-400/50 text-orange-300
+          backdrop-blur-md bg-white/5
+          hover:bg-orange-500 hover:text-white
+          hover:shadow-[0_0_30px_rgba(255,100,0,0.45)]
+          transition duration-300"
+        >
+          GitHub
+        </motion.a>
+      </motion.div>
 
       </div>
     </section>
+    </Reveal>
   );
 }

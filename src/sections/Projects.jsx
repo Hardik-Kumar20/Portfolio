@@ -1,8 +1,10 @@
 import {projects} from "../data/projects";
 import ProjectCard from "../components/ProjectCard";
+import Reveal from "../components/Reveal";
 
 export default function Projects() {
   return (
+    <Reveal>
     <section
       id="projects"
       className="py-24 px-6 max-w-6xl mx-auto"
@@ -20,5 +22,6 @@ export default function Projects() {
         ))}
       </div>
     </section>
+    </Reveal>
   );
 }

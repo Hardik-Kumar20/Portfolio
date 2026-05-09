@@ -1,3 +1,4 @@
+import Reveal from "../components/Reveal";
 export default function Skills() {
     const skills = {
       Frontend: ["React", "JavaScript", "Tailwind"],
@@ -7,6 +8,7 @@ export default function Skills() {
     };
   
     return (
+      <Reveal>
       <section id="skills" className="py-20 px-6">
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
           Skills
@@ -43,5 +45,6 @@ export default function Skills() {
           ))}
         </div>
       </section>
+      </Reveal>
     );
   }
